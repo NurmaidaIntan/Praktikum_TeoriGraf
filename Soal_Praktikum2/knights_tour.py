@@ -1,5 +1,6 @@
-
 import random
+import matplotlib.pyplot as plt
+import matplotlib.patches as patches
 
 UKURAN = 8
 
@@ -120,6 +121,81 @@ def tampilkan_rute(rute):
     print()
 
 
+def tampilkan_visualisasi(rute):
+    fig, ax = plt.subplots(figsize=(8, 8))
+
+    for baris in range(8):
+        for kolom in range(8):
+            warna = "#f0d9b5" if (baris + kolom) % 2 == 0 else "#bd8654"
+
+            kotak = patches.Rectangle(
+                (kolom - 0.5, baris - 0.5),
+                1, 1,
+                facecolor=warna,
+                edgecolor="black",
+                linewidth=0.8
+            )
+
+            ax.add_patch(kotak)
+
+    for i in range(len(rute) - 1):
+        awal = rute[i]
+        akhir = rute[i + 1]
+
+        x1 = awal[1]
+        y1 = awal[0]
+        x2 = akhir[1]
+        y2 = akhir[0]
+
+        ax.annotate(
+            "",
+            xy=(x2, y2),
+            xytext=(x1, y1),
+            arrowprops=dict(
+                arrowstyle="->",
+                color="black",
+                linewidth=1.2,
+                mutation_scale=10
+            )
+        )
+
+    awal = rute[0]
+    ax.plot(
+        awal[1], awal[0],
+        marker="o",
+        color="green",
+        markersize=9,
+        label="Posisi Awal"
+    )
+
+    akhir = rute[-1]
+    ax.plot(
+        akhir[1], akhir[0],
+        marker="o",
+        color="red",
+        markersize=9,
+        label="Posisi Akhir"
+    )
+
+    ax.set_xlim(-0.5, 7.5)
+    ax.set_ylim(-0.5, 7.5)
+
+    ax.set_xticks(range(8))
+    ax.set_xticklabels(list("ABCDEFGH"))
+
+    ax.set_yticks(range(8))
+    ax.set_yticklabels(range(1, 9))
+
+    ax.set_title("THE KNIGHT'S TOUR", fontsize=16, fontweight="bold")
+    ax.set_xlabel("Kolom")
+    ax.set_ylabel("Baris")
+
+    ax.set_aspect("equal")
+    ax.legend(loc="upper left", bbox_to_anchor=(1, 1))
+
+    plt.tight_layout()
+    plt.show()
+
 def main():
     print("=" * 45)
     print("          THE KNIGHT'S TOUR")
@@ -173,5 +249,6 @@ def main():
 
         tampilkan_papan(rute)
         tampilkan_rute(rute)
-        
+        tampilkan_visualisasi(rute)
+
 main()
