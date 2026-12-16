@@ -8,7 +8,7 @@ Berisi:
   - lis_dp()    : algoritma Dynamic Programming, O(n^2)
   - lis_fast()  : algoritma binary search, O(n log n)
   - print_dp_table(), benchmark() : fitur tambahan
-  - main()      : menu interaktif (input manual / acak / file)
+  - main()      : menu interaktif (input manual / acak)
 """
 
 import random
@@ -329,19 +329,6 @@ def input_acak():
     return data
 
 
-def input_file():
-    nama = input("Nama file (angka dipisah spasi/baris baru): ").strip()
-    try:
-        with open(nama, encoding="utf-8") as f:
-            teks = f.read().replace(",", " ").split()
-        return [float(x) if "." in x else int(x) for x in teks]
-    except FileNotFoundError:
-        print("File tidak ditemukan.")
-    except ValueError:
-        print("Isi file harus berupa angka.")
-    return None
-
-
 # ----------------------------------------------------------------------
 # 4. Program utama
 # ----------------------------------------------------------------------
@@ -399,10 +386,9 @@ def main():
         print("\n=== Largest Monotonically Increasing Subsequence ===")
         print("1. Input manual")
         print("2. Data acak")
-        print("3. Baca dari file")
-        print("4. Benchmark DP vs Binary Search")
-        print("5. Tampilkan pohon (teks)")
-        print("6. Buka tampilan visual (GUI)")
+        print("3. Benchmark DP vs Binary Search")
+        print("4. Tampilkan pohon (teks)")
+        print("5. Buka tampilan visual (GUI)")
         print("0. Keluar")
         pilih = input("Pilihan: ").strip()
 
@@ -413,17 +399,13 @@ def main():
             if data is not None:
                 proses(data)
         elif pilih == "3":
-            data = input_file()
-            if data is not None:
-                proses(data)
-        elif pilih == "4":
             try:
                 benchmark(int(input("Jumlah elemen (mis. 3000): ")))
             except ValueError:
                 print("Masukkan bilangan bulat.")
-        elif pilih == "5":
+        elif pilih == "4":
             tampilkan_pohon(input_manual())
-        elif pilih == "6":
+        elif pilih == "5":
             try:
                 import lis_gui
             except ImportError as e:
