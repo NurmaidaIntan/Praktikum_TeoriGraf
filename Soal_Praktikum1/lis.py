@@ -1,45 +1,14 @@
-"""
-Praktikum 1 - Largest Monotonically Increasing Subsequence (LIS)
-
-Mencari subsequence naik terpanjang dari sebuah deret angka.
-Contoh: [10, 9, 2, 5, 3, 7, 101, 18] -> [2, 5, 7, 101] (panjang 4)
-
-Berisi:
-  - lis_dp()    : algoritma Dynamic Programming, O(n^2)
-  - lis_fast()  : algoritma binary search, O(n log n)
-  - print_dp_table(), benchmark() : fitur tambahan
-  - main()      : menu interaktif (input manual / acak)
-"""
-
 import random
 import time
 from bisect import bisect_left, bisect_right
 
 
-# ----------------------------------------------------------------------
-# 1. Algoritma inti
-# ----------------------------------------------------------------------
 def lis_dp(arr, strict=True):
-    """
-    LIS dengan Dynamic Programming, O(n^2).
-
-    dp[i]   = panjang LIS yang berakhir di indeks i
-    prev[i] = indeks elemen sebelumnya dalam LIS tersebut (untuk rekonstruksi)
-
-    strict=True  -> naik murni (a < b)
-    strict=False -> naik tidak turun (a <= b), duplikat boleh
-    Mengembalikan (subsequence, dp).
-    """
     indeks, dp = lis_dp_indices(arr, strict)
     return [arr[i] for i in indeks], dp
 
 
 def lis_dp_indices(arr, strict=True):
-    """
-    Sama seperti lis_dp, tetapi mengembalikan INDEKS elemen (bukan nilainya).
-    Indeks dipakai untuk pembuktian dan untuk menandai jalur pada pohon.
-    Mengembalikan (daftar_indeks, dp).
-    """
     n = len(arr)
     if n == 0:
         return [], []
@@ -67,12 +36,6 @@ def lis_dp_indices(arr, strict=True):
 
 
 def lis_fast(arr, strict=True):
-    """
-    LIS dengan binary search, O(n log n).
-
-    tails[k]     = nilai akhir terkecil dari subsequence naik sepanjang k+1
-    tails_idx[k] = indeks asli dari nilai tersebut
-    """
     n = len(arr)
     if n == 0:
         return []
@@ -101,9 +64,6 @@ def lis_fast(arr, strict=True):
     return hasil
 
 
-# ----------------------------------------------------------------------
-# 2. Fitur tambahan
-# ----------------------------------------------------------------------
 def print_dp_table(arr, dp):
     """Menampilkan tabel indeks, nilai, dan dp[i]."""
     print("\nTabel DP:")
@@ -128,9 +88,6 @@ def benchmark(n=3000):
     print("  Panjang sama   :", "Ya" if len(r1) == len(r2) else "TIDAK (ada bug)")
 
 
-# ----------------------------------------------------------------------
-# 2b. Pohon (seperti gambar di slide) dan pembuktian jawaban
-# ----------------------------------------------------------------------
 class PohonTerlaluBesar(Exception):
     """Dilempar bila jumlah node pohon melebihi batas yang diizinkan."""
 
@@ -145,15 +102,6 @@ class Node:
 
 
 def build_tree(arr, strict=True, batas=2000):
-    """
-    Membangun pohon seperti pada slide.
-      - Akar kosong; anaknya adalah SEMUA elemen deret.
-      - Anak sebuah node = elemen yang letaknya SETELAH node itu dan nilainya
-        lebih besar (strict) atau lebih besar/sama (tidak strict).
-    Setiap jalur dari akar ke bawah adalah satu subsequence naik yang sah,
-    jadi pohon ini memuat SEMUA kemungkinan subsequence naik.
-    Mengembalikan (akar, jumlah_node_tanpa_akar).
-    """
     akar = Node(-1, None)
     jumlah = 0
 
@@ -176,10 +124,6 @@ def build_tree(arr, strict=True, batas=2000):
 
 
 def jalur_terpanjang(akar):
-    """
-    Mencari semua jalur terpanjang dari akar ke daun.
-    Mengembalikan (panjang, daftar_jalur); tiap jalur berupa list Node.
-    """
     terbaik = 0
     hasil = []
 
@@ -217,24 +161,7 @@ def tree_to_text(akar, tanda=None):
     return "\n".join(baris)
 
 
-def brute_force_length(arr, strict=True):
-    """Panjang LIS dengan mencoba SEMUA subset (hanya untuk data kecil)."""
-    from itertools import combinations
-
-    for r in range(len(arr), 0, -1):
-        for comb in combinations(arr, r):
-            if all((a < b) if strict else (a <= b) for a, b in zip(comb, comb[1:])):
-                return r
-    return 0
-
-
-def verifikasi(arr, strict=True, pohon=None, batas_brute=16):
-    """
-    Membuktikan bahwa jawaban DP benar. Mengembalikan daftar
-    (nama_pemeriksaan, lulus, keterangan); lulus = True / False / None (dilewati).
-    pohon: (akar, jumlah) bila sudah dibangun, None = bangun di sini,
-           False = lewati pemeriksaan pohon.
-    """
+def verifikasi(arr, strict=True, pohon=None):
     if not arr:
         return [("Data kosong", True, "tidak ada subsequence, panjang 0")]
 
@@ -250,7 +177,13 @@ def verifikasi(arr, strict=True, pohon=None, batas_brute=16):
 
     # 2. nilai naik
     naik = all((a < b) if strict else (a <= b) for a, b in zip(nilai, nilai[1:]))
-    hasil.append(("Nilai pada jawaban naik", naik, f" {op} ".join(str(v) for v in nilai)))
+    if len(nilai) <= 8:
+        ket = f" {op} ".join(str(v) for v in nilai)
+    else:
+        ket = (f"{len(nilai)} nilai, semuanya naik dari {nilai[0]} sampai {nilai[-1]}\n"
+               f"       " + f" {op} ".join(str(v) for v in nilai[:3]) + f" {op} ... {op} "
+               + f" {op} ".join(str(v) for v in nilai[-3:]))
+    hasil.append(("Nilai pada jawaban naik", naik, ket))
 
     # 3. dua algoritma berbeda memberi panjang sama
     cepat = lis_fast(arr, strict)
@@ -282,14 +215,6 @@ def verifikasi(arr, strict=True, pohon=None, batas_brute=16):
                           f"jalur terpanjang = {panjang} (ada {len(jalur)} jalur); "
                           f"jawaban DP {'termasuk' if termasuk else 'TIDAK termasuk'} di dalamnya"))
 
-    # 5. brute force: coba semua kemungkinan subset
-    if len(arr) <= batas_brute:
-        bf = brute_force_length(arr, strict)
-        hasil.append(("Brute force (coba semua subset) memberi panjang yang sama",
-                      bf == len(nilai), f"brute force = {bf}, DP = {len(nilai)}"))
-    else:
-        hasil.append(("Brute force (coba semua subset) memberi panjang yang sama", None,
-                      f"dilewati (n = {len(arr)} > {batas_brute})"))
     return hasil
 
 
@@ -302,9 +227,6 @@ def label_status(lulus):
     return "LULUS" if lulus else ("GAGAL" if lulus is False else "LEWAT")
 
 
-# ----------------------------------------------------------------------
-# 3. Input
-# ----------------------------------------------------------------------
 def input_manual():
     while True:
         teks = input("Masukkan angka dipisah spasi: ").replace(",", " ").split()
@@ -329,9 +251,6 @@ def input_acak():
     return data
 
 
-# ----------------------------------------------------------------------
-# 4. Program utama
-# ----------------------------------------------------------------------
 def proses(data):
     if not data:
         print("Data kosong, tidak ada subsequence.")

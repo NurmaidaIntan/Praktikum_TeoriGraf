@@ -1,12 +1,3 @@
-"""
-Tampilan visual Praktikum 1 - Largest Monotonically Increasing Subsequence.
-
-Menggambar pohon seperti di slide, menyorot jalur jawaban, dan menampilkan
-pembuktian otomatis bahwa jawaban benar.
-
-Jalankan:  python lis_gui.py   (atau pilih menu 6 di lis.py)
-"""
-
 import random
 import tkinter as tk
 from tkinter import messagebox, ttk
@@ -35,7 +26,6 @@ ABU, PUTIH = "#9aa0a6", "#ffffff"
 
 
 def parse_angka(teks):
-    """Mengubah teks 'a b c' atau 'a,b,c' menjadi list angka."""
     bagian = teks.replace(",", " ").split()
     if not bagian:
         raise ValueError("Data kosong. Masukkan minimal satu angka.")
@@ -61,7 +51,7 @@ class App:
         master.title("LIS - Visual Pohon dan Pembuktian")
         master.geometry("1150x780")
 
-        # --- baris input -------------------------------------------------
+        # baris input 
         atas = ttk.Frame(master, padding=8)
         atas.pack(fill="x")
         ttk.Label(atas, text="Deret angka:").pack(side="left")
@@ -76,7 +66,7 @@ class App:
         ttk.Button(atas, text="Acak", command=self.acak).pack(side="left", padx=4)
         ttk.Button(atas, text="Contoh slide", command=self.contoh).pack(side="left", padx=4)
 
-        # --- legenda -----------------------------------------------------
+        # legenda 
         leg = ttk.Frame(master, padding=(8, 0))
         leg.pack(fill="x")
         for warna, ket in ((HIJAU_MUDA, "Jawaban program (hasil DP)"),
@@ -86,7 +76,7 @@ class App:
             ttk.Label(leg, text=ket).pack(side="left", padx=(4, 16))
         ttk.Label(leg, text="(seret mouse untuk menggeser pohon)").pack(side="right")
 
-        # --- kanvas pohon + laporan -------------------------------------
+        # kanvas pohon + laporan 
         pw = ttk.PanedWindow(master, orient="vertical")
         pw.pack(fill="both", expand=True, padx=8, pady=8)
 
