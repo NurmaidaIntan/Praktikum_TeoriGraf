@@ -1,7 +1,7 @@
 # Alur Program Praktikum 1 dan 2 Teori Graf
 
 Kelompok 13:
-- Nagita Aliya Sanopa - - 5025251032
+- Nagita Aliya Sanopa - 5025251032
 - Nurmaida Intan Permadani - 5025251040
 - Mas Ayu Lana Afiah - 5025251064
 
@@ -87,7 +87,12 @@ Pembuktian bahwa jawaban benar:
        brute force = 4, DP = 4
   Kesimpulan: JAWABAN TERBUKTI BENAR
 ```
- 
+
+Tampilan GUI:
+
+<img width="959" height="503" alt="Screenshot 2026-12-16 224427" src="https://github.com/user-attachments/assets/304d7766-d077-4cb9-957e-85f6033d023a" />
+<img width="959" height="501" alt="Screenshot 2026-12-16 224352" src="https://github.com/user-attachments/assets/7a74f339-1c66-4e2c-9ed6-c74dac92a645" />
+
 ---
 
 ## 2. The Knight's Tour
@@ -174,5 +179,9 @@ URUTAN RUTE PERJALANAN:
 57. F4  -> 58. D5  -> 59. B4  -> 60. D3  -> 61. C1  -> 62. A2  -> 63. C3  -> 64. E2
 
 ```
+
+Visualisasi rute:
+
+<img width="581" height="493" alt="Screenshot 2026-12-16 222022" src="https://github.com/user-attachments/assets/1e39bf42-1122-468d-9a37-4e813b007dd5" />
 
 Jika tidak ada solusi setelah seluruh percobaan, program menampilkan `Solusi tidak ditemukan.`
